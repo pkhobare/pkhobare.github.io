@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SMVF0RFR5E"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SMVF0RFR5E');
+    // Send a named event for any link with a data-ga-event attribute
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-ga-event]');
+      if (a) gtag('event', 'link_click', { link_name: a.dataset.gaEvent, link_url: a.href });
+    });
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ page.title }} | {{ site.title }}</title>
